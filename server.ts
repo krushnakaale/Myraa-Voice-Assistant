@@ -1034,8 +1034,15 @@ async function startServer() {
   } | null = null;
 
   // Handle client WebSocket Connection
-  wss.on("connection", async (clientWs) => {
+  wss.on("connection", async (clientWs, request) => {
     console.log("Client WebSocket connected to /live");
+    const preferredName = new URL(
+      request.url || "/live",
+      "http://localhost",
+    ).searchParams
+      .get("name")
+      ?.trim()
+      .slice(0, 50);
 
     // Immediately teardown any previous Gemini session / socket
     if (activeLiveClient) {
