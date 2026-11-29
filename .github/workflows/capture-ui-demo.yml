@@ -39,6 +39,10 @@ jobs:
           exit 1
       - name: Capture genuine rendered UI and video
         run: node scripts/capture-ui-demo.cjs
+      - name: Install FFmpeg for MP4 export
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
       - name: Encode MP4 walkthrough
         run: |
           ffmpeg -y -i docs/demo/myraa-ui-demo.webm -c:v libx264 -preset veryfast -crf 31 -pix_fmt yuv420p -movflags +faststart docs/demo/myraa-ui-demo.mp4
