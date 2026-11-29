@@ -1,0 +1,56 @@
+name: Capture MYRAA UI documentation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/capture-ui-demo.cjs'
+      - '.github/workflows/capture-ui-demo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install project and capture dependencies
+        run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.58.0
+          npx playwright install --with-deps chromium
+      - name: Serve original React application
+        run: |
+          ./node_modules/.bin/vite --host 127.0.0.1 --port 4173 --strictPort > /tmp/myraa-vite.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/myraa-vite.log
+          exit 1
+      - name: Capture genuine rendered UI and video
+        run: node scripts/capture-ui-demo.cjs
+      - name: Encode MP4 walkthrough
+        run: |
+          ffmpeg -y -i docs/demo/myraa-ui-demo.webm -c:v libx264 -preset veryfast -crf 31 -pix_fmt yuv420p -movflags +faststart docs/demo/myraa-ui-demo.mp4
+          test -s docs/demo/myraa-ui-demo.mp4
+          for f in onboarding home settings memory_core topics; do test -s "docs/screenshots/$f.png"; done
+          rm -rf docs/demo/tmp docs/demo/myraa-ui-demo.webm
+      - name: Commit generated documentation media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/onboarding.png docs/screenshots/home.png docs/screenshots/settings.png docs/screenshots/memory_core.png docs/screenshots/topics.png docs/demo/myraa-ui-demo.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: add captured MYRAA UI screenshots and demo walkthrough"
+            git push
+          fi
