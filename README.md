@@ -90,9 +90,11 @@ Local settings and memory are stored on the device. Voice input and explicitly s
 
 <div align="center">
 
-**Krushna Kale — Software Developer**
+**Krushna Kale**
 
-Developed MYRAA to explore real-time conversational AI, multilingual interfaces and desktop application integration.
+**Aspiring Developer | AI & Technology Enthusiast**
+
+Passionate about Artificial Intelligence, Python, Web Development, and building innovative real-world projects through continuous learning and experimentation.
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/krushnakaale)
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://krushnakaale.vercel.app/)
