@@ -27,12 +27,14 @@ async function run(){
   await page.waitForTimeout(1100);
   await page.screenshot({path:path.join(shots,"settings.png")});
   await page.waitForTimeout(1200);
-  await page.getByTitle("Myraa Configuration").click();
+  await page.getByTitle("Myraa Configuration").evaluate(el => el.click());
+  await page.waitForTimeout(600);
   await page.getByTitle("Recollections Database").click();
   await page.waitForTimeout(1100);
   await page.screenshot({path:path.join(shots,"memory_core.png")});
   await page.waitForTimeout(1200);
-  await page.getByTitle("Recollections Database").click();
+  await page.getByTitle("Recollections Database").evaluate(el => el.click());
+  await page.waitForTimeout(600);
   await page.getByTitle("Sway Themes and Info").click();
   await page.waitForTimeout(1000);
   await page.screenshot({path:path.join(shots,"topics.png")});
