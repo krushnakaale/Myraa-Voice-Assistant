@@ -11,19 +11,20 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-[Features](#features) · [Screenshots](#application-screenshots) · [Demo](#demo-video) · [Setup](#getting-started) · [Developer](#developer)
+[Features](#key-features) · [Screenshots](#application-screenshots) · [Demo](#demo-video) · [Setup](#getting-started) · [Developer](#developer)
 
 </div>
 
-## Features
+## Key Features
 
-- Real-time, bidirectional voice conversations with interruption support.
-- English, Hindi and Marathi voice interaction.
-- Audio-reactive holographic interface and customizable settings.
-- Persistent conversation memory and memory dashboard.
-- Optional screen sharing for AI-assisted visual understanding.
-- Windows application, file and system automation with confirmation gates for high-risk actions.
-- Electron desktop shell with system tray and global shortcuts.
+- **Live Voice AI** — Real-time, two-way conversations powered by Gemini Live.
+- **Natural Interruption** — Interrupt spoken responses and continue the conversation.
+- **Multilingual Support** — Converse in English, Hindi and Marathi.
+- **Holographic Interface** — Audio-reactive visuals with customizable settings.
+- **Persistent Memory** — Retain conversation context and explore it in the memory dashboard.
+- **Screen Vision** — Share your screen for AI-assisted visual understanding.
+- **Desktop Automation** — Manage Windows applications, files and system tasks with confirmation gates.
+- **Quick Access** — Launch the assistant through the system tray and global shortcuts.
 
 ## Application Screenshots
 
@@ -37,7 +38,15 @@
 
 ## Demo Video
 
-[**Watch MYRAA UI walkthrough (MP4)**](docs/demo/myraa-ui-demo.mp4)
+<div align="center">
+
+<a href="docs/demo/myraa-ui-demo.mp4"><img src="docs/screenshots/home.png" alt="MYRAA demo video preview" width="760"></a>
+
+[![Watch Demo](https://img.shields.io/badge/Watch%20Demo-MP4-0891B2?style=for-the-badge&logo=youtube&logoColor=white)](docs/demo/myraa-ui-demo.mp4)
+
+**MYRAA — Application UI Walkthrough**
+
+</div>
 
 Screenshots and video are actual Chromium renders of the React application, captured with Playwright. The API-key status is mocked for the main interface; live voice, Gemini responses and native Windows automation are not demonstrated.
 
@@ -79,6 +88,8 @@ Local settings and memory are stored on the device. Voice input and explicitly s
 
 ## Developer
 
+<div align="center">
+
 **Krushna Kale — Software Developer**
 
 Developed MYRAA to explore real-time conversational AI, multilingual interfaces and desktop application integration.
@@ -87,6 +98,8 @@ Developed MYRAA to explore real-time conversational AI, multilingual interfaces 
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://krushnakaale.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/krushnakaale/)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/krushnakaale/)
+
+</div>
 
 ## License
 
