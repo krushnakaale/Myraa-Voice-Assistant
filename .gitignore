@@ -26,6 +26,7 @@ local.properties
 .env.production.local
 .env.*
 !.env.example
+secrets.json
 *.pem
 *.key
 *.p12

@@ -8,6 +8,8 @@
  * - Ultra-low latency scheduling with instant barge-in response.
  */
 
+import { loadPreferredName } from "./userProfile";
+
 export type LiveState =
   | "disconnected"
   | "connecting"
@@ -156,7 +158,13 @@ export class MyraaAudioSession {
     this.setState("connecting");
 
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const ws = new WebSocket(`${protocol}//${window.location.host}/live`);
+    const preferredName = loadPreferredName();
+    const nameParam = preferredName
+      ? `?name=${encodeURIComponent(preferredName)}`
+      : "";
+    const ws = new WebSocket(
+      `${protocol}//${window.location.host}/live${nameParam}`,
+    );
     this.ws = ws;
 
     ws.onopen = async () => {
